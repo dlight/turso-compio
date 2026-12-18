@@ -1,0 +1,33 @@
+Cargo.toml
+  s_03256b6d11bf6c::t_a5c15a7e1c8685 23-24
+  s_03256b6d11bf6c::t_db37f828955a8e 37-39
+  s_03256b6d11bf6c::t_caecf32ca5db99 27,30
+tests/open_strict.rs
+  s_03256b6d11bf6c::t_0376cabe661e86 1-36
+src/lib.rs
+  s_03256b6d11bf6c::t_0896d557ae30f4 18
+README.md
+  s_03256b6d11bf6c::t_7a16b76b55a19d 3
+src/adapter/bridge.rs
+  s_03256b6d11bf6c::t_3727a59951ed6f 17,91-94
+src/adapter.rs
+  s_03256b6d11bf6c::t_37067ab448ecfd 208,234,245
+Cargo.lock
+  s_03256b6d11bf6c::t_b9a0e09fa988ad 76,78,334,336,348,350,358,360,369,371,377,387,389,400,402,419,421,432,434,441,443,454,456,770,773,783,787,797,801,1828-1833,2155,2157,2182,2184,2207-2208,2235,2255,2257,2266,2268,2277,2279,2292,2294,2309,2311,2320,2322,2343,2345
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8c936641f2592de819ef3b961acd8a67771cc87d",
+  "prompts": {},
+  "sessions": {
+    "s_03256b6d11bf6c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d768c9c9affevnSfQRBIivKVj2",
+        "model": "muse-ember-1.1-free"
+      },
+      "human_author": "Elias Gabriel Amaral da Silva <tolkiendili@gmail.com>"
+    }
+  }
+}
