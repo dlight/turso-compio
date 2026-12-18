@@ -268,19 +268,13 @@ impl IO for CompioIo {
 
     fn drain_completions(&self, completions: &[Completion]) -> turso::core::Result<()> {
         self.files[0].endpoint.check()?;
-        // Cancellation can synchronously finish callbacks because all
-        // kernel buffers are independently owned. Already submitted disk
-        // writes still retire in FIFO order before later operations.
-        if completions
-            .iter()
-            .all(|completion| completion.finished() || completion.failed())
-        {
-            Ok(())
-        } else {
-            Err(unsupported(
-                "synchronous Turso completion draining is not supported; await the async API",
-            ))
+        for completion in completions {
+            if completion.finished() || completion.failed() {
+                continue;
+            }
+            self.wait_for_completion(completion.clone())?;
         }
+        Ok(())
     }
 
     fn wait_for_completion(&self, completion: Completion) -> turso::core::Result<()> {
@@ -288,11 +282,16 @@ impl IO for CompioIo {
         if let Some(error) = completion.get_error() {
             return Err(error.into());
         }
-        if !completion.finished() {
-            return Err(unsupported(
-                "synchronous Turso I/O waiting is not supported; await the async API",
-            ));
+        if completion.finished() {
+            return Ok(());
         }
+        // Turso 0.8.4 blocks on this path during WAL open.
+        // The completion future wakes through the same runtime.
+        // A nested block_on drives its tasks and io driver on this
+        // thread until the completion finishes.
+        let runtime = Runtime::current();
+        let mut completion = completion;
+        runtime.block_on(async move { (&mut completion).await })?;
         Ok(())
     }
 
