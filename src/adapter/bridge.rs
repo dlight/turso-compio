@@ -14,7 +14,7 @@ use std::{
 
 use compio::{
     BufResult,
-    buf::{IntoInner, IoBuf, IoBufMut, SetLen},
+    buf::{IntoInner, IoBuf, IoBufExt, IoBufMut, SetLen},
     fs::File,
     io::{AsyncReadAt, AsyncWriteAt},
     runtime::Runtime,
@@ -88,8 +88,10 @@ impl IoBuf for ReadBuffer {
 }
 
 impl IoBufMut for ReadBuffer {
-    fn as_uninit(&mut self) -> &mut [MaybeUninit<u8>] {
-        self.data.as_uninit()
+    unsafe fn as_uninit(&mut self) -> &mut [MaybeUninit<u8>] {
+        // SAFETY: the caller guarantees exclusive access for the
+        // returned slice, exactly as required by the trait.
+        unsafe { self.data.as_uninit() }
     }
 }
 

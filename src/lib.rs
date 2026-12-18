@@ -15,7 +15,7 @@
 //! On macOS this provides fsync semantics, not an additional F_FULLFSYNC
 //! device-cache flush.
 //!
-//! # Turso 0.7.2 boundaries
+//! # Turso 0.8.4 boundaries
 //!
 //! Turso's synchronous `IO::open_file` can only return already-open handles.
 //! This adapter therefore supports one database and its WAL, not dynamic

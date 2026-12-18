@@ -205,7 +205,7 @@ impl CompioIo {
             .find(|file| file.state.path == path)
             .ok_or_else(|| {
                 unsupported(format!(
-                    "Turso 0.7.2 requires synchronous open_file; only the asynchronously preopened database and WAL are available: {path}"
+                    "Turso 0.8.4 requires synchronous open_file; only the asynchronously preopened database and WAL are available: {path}"
                 ))
             })
     }
@@ -231,7 +231,7 @@ impl IO for CompioIo {
     fn open_shared_wal_file(&self, _path: &str) -> turso::core::Result<Arc<dyn TursoFile>> {
         self.files[0].endpoint.check()?;
         Err(unsupported(
-            "Turso 0.7.2 shared WAL coordination requires synchronous open, resize, memory mapping, and lock backoff; opening the ordinary WAL does not implement this contract",
+            "Turso 0.8.4 shared WAL coordination requires synchronous open, resize, memory mapping, and lock backoff; opening the ordinary WAL does not implement this contract",
         ))
     }
 
@@ -242,7 +242,7 @@ impl IO for CompioIo {
     fn remove_file(&self, _path: &str) -> turso::core::Result<()> {
         self.files[0].endpoint.check()?;
         Err(unsupported(
-            "Turso 0.7.2 IO::remove_file has no completion or pending result; asynchronous unlink requires an upstream API change",
+            "Turso 0.8.4 IO::remove_file has no completion or pending result; asynchronous unlink requires an upstream API change",
         ))
     }
 

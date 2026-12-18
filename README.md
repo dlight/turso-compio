@@ -1,6 +1,6 @@
 # turso-compio
 
-Run embedded Turso's file I/O on your CompIO runtime. Linux and macOS, currently pinned to Turso 0.7.2.
+Run embedded Turso's file I/O on your CompIO runtime. Linux and macOS, currently pinned to Turso 0.8.4 and compio 0.20.0-beta.2.
 
 ## Why?
 

@@ -20,15 +20,20 @@ include = [
     "/COPYING*",
 ]
 
+[workspace]
+
 [dependencies]
 anyhow = "1"
-turso = { version = "=0.7.2", default-features = false }
+turso = { version = "=0.8.4", default-features = false }
 
 [target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
-compio = { version = "0.19.2", default-features = false, features = ["runtime", "io", "fs"] }
+compio = { version = "=0.20.0-beta.2", default-features = false, features = ["runtime", "io", "fs"] }
 libc = "0.2"
 log = "0.4"
 synchrony = { version = "0.1.9", default-features = false, features = ["mutex", "event"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 io-uring = "0.7"
+
+[dev-dependencies]
+compio = { version = "=0.20.0-beta.2", features = ["io-uring"] }
