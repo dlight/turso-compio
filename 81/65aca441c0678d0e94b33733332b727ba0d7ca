@@ -1,0 +1,20 @@
+src/adapter.rs
+  s_03256b6d11bf6c::t_8d3d80b5f9cab6 293-294
+  s_03256b6d11bf6c::t_8c3e56422ed00d 271-275,277,285-286,288-292
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8165aca441c0678d0e94b33733332b727ba0d7ca",
+  "prompts": {},
+  "sessions": {
+    "s_03256b6d11bf6c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d768c9c9affevnSfQRBIivKVj2",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Elias Gabriel Amaral da Silva <tolkiendili@gmail.com>"
+    }
+  }
+}
